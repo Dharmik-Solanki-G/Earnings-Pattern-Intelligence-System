@@ -1,0 +1,102 @@
+/* terminal-specific overrides targeting panel containers and typography constraints */
+
+.bloomberg-panel {
+  background-color: var(--bg-panel);
+  border: var(--panel-border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.bloomberg-panel-header {
+  background-color: var(--bg-secondary);
+  border-bottom: var(--panel-border);
+  padding: 4px 8px;
+  font-family: var(--font-terminal);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.bloomberg-data-value {
+  font-family: var(--font-data);
+  color: var(--text-data);
+}
+
+.bloomberg-text-positive { color: var(--text-positive); }
+.bloomberg-text-negative { color: var(--text-negative); }
+.bloomberg-text-warning { color: var(--text-warning); }
+.bloomberg-text-accent { color: var(--text-accent); }
+
+.terminal-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.terminal-scroll::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-primary);
+  border-radius: 3px;
+}
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--text-dim);
+}
+
+.blinking-cursor::after {
+  content: '_';
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Panel Controls */
+.bloomberg-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.panel-control-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: var(--font-terminal);
+  font-size: 12px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s, transform 0.1s;
+}
+
+.panel-control-btn:hover {
+  color: var(--text-accent);
+}
+
+.panel-control-btn:active {
+  transform: scale(0.9);
+}
+
+/* Fullscreen Panel Utility */
+.fullscreen-panel {
+  position: fixed !important;
+  top: var(--header-height);
+  left: 0;
+  width: 100vw !important;
+  height: calc(100vh - var(--header-height) - var(--statusbar-height)) !important;
+  z-index: 1000;
+  background-color: var(--bg-primary);
+}

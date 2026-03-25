@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+:root {
+  /* Background layers */
+  --bg-primary: #000000;        /* Pure black background */
+  --bg-secondary: #000000;      /* Pure black secondary */
+  --bg-panel: #050505;          /* Extremely dark panel */
+  --bg-panel-hover: #0a0a0a;    /* Subtle hover */
+  --bg-input: #000000;          /* Black input */
+  
+  /* Border */
+  --border-primary: #1a1a1a;    /* Hairline dark border */
+  --border-accent: #ff6600;     /* Bloomberg orange highlight */
+  --border-dim: #0d0d0d;        /* Ultra subtle separators */
+  
+  /* Text hierarchy */
+  --text-primary: #ffffff;      /* Pure white main text */
+  --text-secondary: #aaaaaa;    /* Decent contrast labels */
+  --text-dim: #555555;          /* Dim text */
+  --text-accent: #ff6600;       /* Standard Bloomberg orange */
+  --text-positive: #00ff00;     /* Vibrant green */
+  --text-negative: #ff0033;     /* Vibrant red */
+  --text-warning: #ffcc00;      /* Vibrant yellow */
+  --text-data: #00f5ff;         /* Vibrant Bloomberg cyan */
+  
+  /* Typography */
+  --font-terminal: 'IBM Plex Mono', 'Courier New', monospace;
+  --font-ui: 'IBM Plex Sans', 'Helvetica Neue', sans-serif;
+  --font-data: 'IBM Plex Mono', monospace;
+  
+  /* Sizing */
+  --header-height: 40px;
+  --statusbar-height: 24px;
+  --panel-border: 1px solid var(--border-primary);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden; /* Terminal feel, no main scrolling */
+}
+
+a {
+  color: var(--text-accent);
+  text-decoration: none;
+}
